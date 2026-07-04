@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepWebScanner — {{ config_name }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f1117; color: #e2e8f0; padding: 2rem; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .subtitle { color: #718096; font-size: 0.9rem; margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 1.25rem; }
+    .card { background: #1a1d27; border: 1px solid #2d3748; border-radius: 8px; padding: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+    .rank { font-size: 2rem; font-weight: 800; color: #4a5568; margin-right: 0.75rem; }
+    .title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+    .source { font-size: 0.75rem; color: #718096; margin-top: 0.25rem; }
+    .score-block { text-align: right; }
+    .value-score { font-size: 1.5rem; font-weight: 700; color: #68d391; }
+    .condition { font-size: 0.8rem; color: #a0aec0; }
+    .price-row { display: flex; gap: 1.5rem; margin: 0.75rem 0; padding: 0.75rem; background: #171923; border-radius: 6px; }
+    .price-item { }
+    .price-label { font-size: 0.7rem; color: #718096; text-transform: uppercase; letter-spacing: 0.05em; }
+    .price-value { font-size: 1.1rem; font-weight: 600; }
+    .price-value.green { color: #68d391; }
+    .mods { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .mod-badge { font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 500; }
+    .mod-text { background: #2a4365; color: #90cdf4; }
+    .mod-image { background: #276749; color: #9ae6b4; }
+    .flags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .flag-badge { font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: #742a2a; color: #fc8181; }
+    .location { font-size: 0.8rem; color: #718096; margin-top: 0.75rem; }
+    a { color: #63b3ed; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>DeepWebScanner — {{ config_name }}</h1>
+  <p class="subtitle">{{ listings|length }} listings ranked by value score</p>
+
+  <div class="grid">
+    {% for s in listings %}
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center">
+          <span class="rank">#{{ loop.index }}</span>
+          <div>
+            <div class="title"><a href="{{ s.listing.url }}" target="_blank">{{ s.listing.title }}</a></div>
+            <div class="source">{{ s.listing.source }}</div>
+          </div>
+        </div>
+        <div class="score-block">
+          <div class="value-score">{{ "%.1f"|format(s.value_score) }}</div>
+          <div class="condition">cond: {{ "%.1f"|format(s.condition_score) }}/10</div>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <div class="price-item">
+          <div class="price-label">Asking</div>
+          <div class="price-value">${{ "{:,}".format(s.listing.price) }}</div>
+        </div>
+        <div class="price-item">
+          <div class="price-label">Upgrade Value</div>
+          <div class="price-value green">+${{ "{:,}".format(s.estimated_upgrade_value) }}</div>
+        </div>
+        {% if s.listing.miles %}
+        <div class="price-item">
+          <div class="price-label">Miles</div>
+          <div class="price-value">{{ "{:,}".format(s.listing.miles) }}</div>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if s.detected_mods %}
+      <div class="mods">
+        {% for mod in s.detected_mods %}
+        <span class="mod-badge mod-{{ mod.source }}" title="{{ mod.evidence }} ({{ '%.0f'|format(mod.confidence * 100) }}%)">
+          {{ mod.slug.replace("_", " ") }}
+        </span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if s.triggered_flags %}
+      <div class="flags">
+        {% for flag in s.triggered_flags %}
+        <span class="flag-badge">⚠ {{ flag.replace("_", " ") }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if s.listing.location %}
+      <div class="location">📍 {{ s.listing.location }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

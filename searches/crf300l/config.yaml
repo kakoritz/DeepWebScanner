@@ -1,0 +1,114 @@
+# Honda CRF300L used motorcycle buyer
+# Search project: crf300l
+# Created: 2026-07-04
+
+search:
+  name: crf300l
+  description: Honda CRF300L used motorcycle — value hunter, western NC + 500mi radius
+  query: "Honda CRF300L"
+  year_range: [2021, 2024]
+  price_max: 7000
+  radius_miles: 500
+  center: "Asheville, NC"
+
+sources:
+  - cycletrader
+  - craigslist
+  # - facebook  # requires auth — not supported
+
+# Search engines to query for discovery (finds listings outside known sites)
+search_engines:
+  - duckduckgo
+  - bing
+  - yandex
+  # - google    # requires SERPAPI_KEY env var
+
+# Crawler settings
+crawl:
+  concurrency: 20    # parallel fetch workers
+  max_depth: 2       # 1 = just the search result pages, 2 = follow links one level deeper
+
+# Mods that add real value. weight = importance to this buyer (1–10).
+# value = estimated $ replacement cost.
+preferred_mods:
+  suspension_upgrade:
+    keywords: [YSS, "Rally Raid", "K-Tech", "Race Tech", Hyperpro, resprung, "shock upgrade", "suspension upgrade", "fork upgrade"]
+    value: 1200
+    weight: 10
+
+  seat_concepts:
+    keywords: ["Seat Concepts", "seat upgrade", "aftermarket seat", "comfort seat"]
+    value: 325
+    weight: 8
+
+  ecu_flash:
+    keywords: ["550", "ECU flash", "Thai ECU", remap, "550 Performance", "G2 Throttle", "throttle tamer"]
+    value: 300
+    weight: 7
+
+  skid_plate:
+    keywords: ["skid plate", "bash plate", Flatland, SRC, AXP, "skid guard", "engine guard"]
+    value: 175
+    weight: 7
+
+  handguards:
+    keywords: [Barkbusters, Cycra, Acerbis, handguards, "hand guards", "bark busters"]
+    value: 150
+    weight: 6
+
+  luggage_rack:
+    keywords: [rack, "Tusk rack", "SRC rack", "ProMoto Billet", "rear rack", luggage]
+    value: 175
+    weight: 5
+
+  fuel_tank:
+    keywords: ["Acerbis tank", "large tank", "extended range", "bigger tank", "IMS tank"]
+    value: 375
+    weight: 5
+
+  good_tires:
+    keywords: [Motoz, "Dunlop D606", "Pirelli MT21", Shinko, "new tires", "fresh tires", "Tractionator"]
+    value: 320
+    weight: 5
+
+  radiator_guard:
+    keywords: ["radiator guard", "rad guard", "radiator protector", "radiator cage"]
+    value: 115
+    weight: 3
+
+  foot_pegs:
+    keywords: ["wide pegs", "IMS pegs", "Tusk pegs", "aftermarket pegs", "foot pegs upgrade"]
+    value: 120
+    weight: 3
+
+# Things that reduce the score. penalty = points deducted.
+negative_flags:
+  loud_exhaust_no_tune:
+    keywords: ["loud exhaust", "full exhaust", "exhaust upgrade"]
+    penalty: 3
+    note: "Loud pipe without ECU tune causes lean condition"
+
+  stunt_bike:
+    keywords: [wheelie, stunt, track, "track use", hooligan]
+    penalty: 10
+
+  rust:
+    keywords: [rust, "surface rust", corroded, corrosion]
+    penalty: 8
+
+  crash_damage:
+    keywords: [crashed, dropped, "tip over", "tip-over", bent, "bent frame", damage]
+    penalty: 10
+
+  cheap_accessories:
+    keywords: [Amazon, "eBay accessories", "generic accessories", "cheap accessories"]
+    penalty: 3
+
+  no_maintenance:
+    keywords: ["no records", "no history", "not sure when", "don't know history", "previous owner maintained"]
+    penalty: 5
+
+  high_miles:
+    keywords: []          # handled by miles field, not keywords
+    miles_threshold: 8000
+    penalty: 5
