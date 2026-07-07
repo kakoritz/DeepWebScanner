@@ -12,6 +12,14 @@ Reusable across any research domain: motorcycles today, tractors tomorrow, real 
 
 ---
 
+## Running
+
+```bash
+# venv lives on local disk (NAS doesn't support symlinks)
+source /home/kakoritz/.venvs/deepwebscanner/bin/activate
+python main.py run searches/crf300l/config.yaml
+```
+
 ## Stack
 
 - **Python 3.11+**

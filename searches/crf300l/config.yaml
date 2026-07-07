@@ -12,9 +12,10 @@ search:
   center: "Asheville, NC"
 
 sources:
+  - motohunt
   - cycletrader
   - craigslist
-  # - facebook  # requires auth — not supported
+  - facebook   # reads cookies from Firefox profile automatically — no login prompt
 
 # Search engines to query for discovery (finds listings outside known sites)
 search_engines:
@@ -22,6 +23,11 @@ search_engines:
   - bing
   - yandex
   # - google    # requires SERPAPI_KEY env var
+
+# Source-specific parameters
+source_params:
+  motohunt:
+    url: "https://motohunt.com/motorcycles-for-sale/Used/Honda?modelid=vm%3A28658"
 
 # Crawler settings
 crawl:

@@ -8,6 +8,7 @@ Usage:
 import asyncio
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from rich.console import Console
@@ -24,6 +25,8 @@ from src.output import html_report, json_export
 from src.scoring import engine
 from src.scrapers.craigslist import CraigslistScraper
 from src.scrapers.cycletrader import CycleTraderScraper
+from src.scrapers.facebook import FacebookScraper
+from src.scrapers.motohunt import MotoHuntScraper
 
 console = Console()
 
@@ -31,8 +34,10 @@ RESULTS_DIR = Path(".searchresults")
 TEMPLATES_DIR = Path("templates")
 
 SCRAPER_MAP = {
+    "motohunt": MotoHuntScraper,
     "cycletrader": CycleTraderScraper,
     "craigslist": CraigslistScraper,
+    "facebook": FacebookScraper,
 }
 
 
@@ -42,9 +47,9 @@ async def run(config_path: str) -> None:
         console.print("[red]ANTHROPIC_API_KEY not set — image analysis disabled[/red]")
 
     search_config = cfg.load(config_path)
-    out_dir = RESULTS_DIR / search_config.name
-    raw_dir = out_dir / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
+    run_ts = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    out_dir = RESULTS_DIR / search_config.name / run_ts
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     console.print(f"[bold]DeepWebScanner[/bold] — {search_config.description}")
 

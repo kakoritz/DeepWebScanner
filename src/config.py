@@ -39,6 +39,7 @@ class SearchConfig:
     crawl: CrawlConfig
     preferred_mods: dict[str, ModConfig]
     negative_flags: dict[str, FlagConfig]
+    source_params: dict = field(default_factory=dict)
 
 
 def load(path: str | Path) -> SearchConfig:
@@ -74,4 +75,5 @@ def load(path: str | Path) -> SearchConfig:
         ),
         preferred_mods=mods,
         negative_flags=flags,
+        source_params=raw.get("source_params", {}),
     )

@@ -29,3 +29,4 @@ Thumbs.db
 
 # Playwright
 playwright/.auth/
+.playwright-sessions/
